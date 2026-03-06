@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi QR Test Tool</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Multi QR Scanner Test Tool</h1>
+      <p>Generate and cycle multiple QR codes for scanner testing.</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls">
+        <h2>QR Inputs</h2>
+        <label for="qrInput">One value per line</label>
+        <textarea id="qrInput" rows="10" placeholder="https://example.com/1\nTEST-CODE-2\nWIFI:S:Office;T:WPA;P:12345678;;"></textarea>
+
+        <div class="row">
+          <div>
+            <label for="qrSize">QR size (px)</label>
+            <input id="qrSize" type="number" min="120" max="800" value="320" />
+          </div>
+          <div>
+            <label for="interval">Auto cycle (seconds)</label>
+            <input id="interval" type="number" min="1" max="60" value="2" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="generateBtn" class="primary">Generate</button>
+          <button id="startBtn">Start Auto Cycle</button>
+          <button id="stopBtn" disabled>Stop</button>
+          <button id="shuffleBtn">Shuffle</button>
+          <button id="fullscreenBtn">Full Screen Viewer</button>
+        </div>
+
+        <p id="status" class="status">Add lines and click Generate.</p>
+      </section>
+
+      <section class="panel viewer">
+        <h2>Live Viewer</h2>
+        <div id="singleViewer" class="single-viewer empty">
+          <p>Generated QR will appear here.</p>
+        </div>
+        <div class="viewer-nav">
+          <button id="prevBtn" aria-label="Previous">◀ Prev</button>
+          <span id="counter">0 / 0</span>
+          <button id="nextBtn" aria-label="Next">Next ▶</button>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel gallery-section">
+      <div class="gallery-header">
+        <h2>All QRs</h2>
+        <button id="downloadListBtn">Download Inputs (.txt)</button>
+        <button id="downloadZipBtn">Download Data (.zip)</button>
+      </div>
+      <div id="gallery" class="gallery"></div>
+    </section>
+
+    <template id="qrCardTemplate">
+      <article class="qr-card">
+        <img alt="Generated QR code" loading="lazy" />
+        <p class="qr-text"></p>
+      </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
